@@ -51,7 +51,7 @@ Status: Downloaded newer image for mysql:5.7
 
 コンテナ起動の準備が整ったので、下記コマンドでコンテナを起動する。
 ```
-docker run -d --name mysql --network bridge -e MYSQL_DATABASE=redmine \
+docker run -d --name mysql --network bridge --restart=always -e MYSQL_DATABASE=redmine \
 -e MYSQL_PASSWORD=mysql -e MYSQL_ROOT_PASSWORD=mysql -e MYSQL_USER=mysql \
 -v main-redmine-db:/var/lib/mysql -v main-mysql-config:/etc/mysql/conf.d/ mysql:5.7
 ```
@@ -141,7 +141,7 @@ Status: Downloaded newer image for redmine:latest
 ```
 
 ```
-docker run -d --name redmine -p 80:3000 --link=mysql:mysql --network bridge \
+docker run -d --name redmine -p 80:3000 --restart=always --link=mysql:mysql --network bridge \
 -e REDMINE_DB_MYSQL=mysql -e REDMINE_DB_USERNAME=mysql -e REDMINE_DB_PASSWORD=mysql \
 -e REDMINE_DB_DATABASE=redmine -e TZ=Asia/Tokyo -v main-redmine-files:/usr/redmine/files \
 -v main-redmine-plugins:/usr/src/redmine/plugins \
