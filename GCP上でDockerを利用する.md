@@ -141,7 +141,7 @@ Status: Downloaded newer image for redmine:latest
 ```
 
 ```
-docker run -d --name redmine -p 38080:3000 --link=mysql:mysql --network bridge \
+docker run -d --name redmine -p 80:3000 --link=mysql:mysql --network bridge \
 -e REDMINE_DB_MYSQL=mysql -e REDMINE_DB_USERNAME=mysql -e REDMINE_DB_PASSWORD=mysql \
 -e REDMINE_DB_DATABASE=redmine -e TZ=Asia/Tokyo -v main-redmine-files:/usr/redmine/files \
 -v main-redmine-plugins:/usr/src/redmine/plugins \
@@ -149,4 +149,3 @@ docker run -d --name redmine -p 38080:3000 --link=mysql:mysql --network bridge \
 -v main-redmine-themes:/usr/src/redmine/public/themes redmine
 ```
 
-> 
